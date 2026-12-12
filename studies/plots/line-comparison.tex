@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+\newcommand{\linepanel}[1]{%
+\draw[black!40,thin](axis cs:0,0)--(rel axis cs:1,.1333333);
+\tdline[dashed]{tdorange}{line-#1}{u}{line}
+\tdline{tdblue}{line-#1}{u}{model}
+\tdmarks{tdblue}{line-#1-fe}{u}{fe}}
+\begin{groupplot}[td axis,group style={group size=3 by 1,horizontal sep=.68cm},
+width=.265\linewidth,height=3.27cm,xmin=0,ymin=-.2,ymax=1.30,
+ytick={0,.3,.6,.9,1.2},xlabel={Lag, $u$}]
+\nextgroupplot[title={(a) $\tau_*=5$},xmax=20,xtick={0,5,10,15,20},ylabel={Return change (K)}]
+\linepanel{5}
+\nextgroupplot[title={(b) $\tau_*=20$},xmax=50,xtick={0,10,20,30,40,50},yticklabels=\empty]
+\linepanel{20}
+\nextgroupplot[title={(c) $\tau_*=50$},xmax=50,xtick={0,10,20,30,40,50},yticklabels=\empty]
+\linepanel{50}
+\end{groupplot}
+\node[anchor=north,font=\footnotesize] at ([yshift=-1.03cm]group c2r1.south)
+ {\legline{tdblue} Multipoles\qquad \legmark{tdblue}{o} FE\qquad \legline[dashed]{tdorange} Moving line source};
+\end{tikzpicture}

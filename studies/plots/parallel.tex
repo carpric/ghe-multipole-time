@@ -1,0 +1,29 @@
+\begin{tikzpicture}
+\begin{groupplot}[td axis,group style={group size=2 by 1,horizontal sep=1.64cm},
+ width=.37\linewidth,height=3.35cm,xmode=log,xmin=5,xmax=100,
+ xtick={5,10,20,50,100},xticklabels={5,10,20,50,100},xlabel={Dimensionless time, $\tau$}]
+\nextgroupplot[title={(a) Return temperatures},ymin=.26,ymax=.385,
+ ytick={.26,.29,.32,.35,.38},ylabel={$F_j,\ F_{\rm ret}$}]
+\tdline{tdblue}{branches-multipoles}{t}{RA}
+\tdline[dashed]{tdorange}{branches-multipoles}{t}{RB}
+\tdline[dashdotted]{tdgreen}{branches-multipoles}{t}{mix}
+\tdmarks{tdblue}{branches-fe}{t}{RA}
+\tdmarks{tdorange}{branches-fe}{t}{RB}
+\tdmarks{tdgreen}{branches-fe}{t}{mix}
+\nextgroupplot[title={(b) Heat redistribution},ymin=-8.3,ymax=8.3,
+ ytick={-8,-4,0,4,8},ylabel={$100\,\Delta Q_j$}]
+\draw[gray,thin] (axis cs:5,0)--(axis cs:100,0);
+\tdline{tdblue}{branches-multipoles}{t}{d1}
+\tdline{tdorange}{branches-multipoles}{t}{d2}
+\tdline[dashed]{tdblue}{branches-multipoles}{t}{d3}
+\tdline[dashed]{tdorange}{branches-multipoles}{t}{d4}
+\tdmarks{tdblue}{branches-fe}{t}{d1}
+\tdmarks{tdorange}{branches-fe}{t}{d2}
+\tdmarks{tdblue}{branches-fe}{t}{d3}
+\tdmarks{tdorange}{branches-fe}{t}{d4}
+\end{groupplot}
+\node[anchor=north,font=\scriptsize] at ([yshift=-1.05cm]group c1r1.south)
+ {\legline{tdblue} A\quad\legline[dashed]{tdorange} B\quad\legline[dashdotted]{tdgreen} Mixed\quad\legmark{black!70}{o} FE};
+\node[anchor=north,font=\scriptsize] at ([yshift=-1.05cm]group c2r1.south)
+ {\legline{tdblue} 1\quad\legline{tdorange} 2\quad\legline[dashed]{tdblue} 3\quad\legline[dashed]{tdorange} 4\quad\legmark{black!70}{o} FE};
+\end{tikzpicture}

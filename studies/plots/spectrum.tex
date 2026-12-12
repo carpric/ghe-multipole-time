@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.75cm},td axis,xmode=log,ymode=log]
+\nextgroupplot[title={(a) Continuous spectrum},xlabel={Radial wavenumber, $h$},
+  ylabel={Spectral density, $\mathrm d\rho/\mathrm d\eta$},
+  xmin=.011,xmax=5.2,ymin=.017,ymax=2,xtick={.1,1},ytick={.1,1}]
+\tdline{tdblue}{density-0p5-line}{h}{rho}\addlegendentry{$\Pe=0.5$}
+\tdline{tdgreen}{density-2-line}{h}{rho}\addlegendentry{$\Pe=2$}
+\tdline{tdorange}{density-4-line}{h}{rho}\addlegendentry{$\Pe=4$}
+\tdline{tdviolet}{density-6-line}{h}{rho}\addlegendentry{$\Pe=6$}
+\tdmarks{tdblue}{density-0p5-markers}{h}{rho}
+\tdmarks{tdgreen}{density-2-markers}{h}{rho}
+\tdmarks{tdorange}{density-4-markers}{h}{rho}
+\tdmarks{tdviolet}{density-6-markers}{h}{rho}
+\nextgroupplot[title={(b) Wall memory at $\Pe=6$},xlabel={Dimensionless lag, $u$},
+  ylabel={Excess wall flux, $D_0(u)$},xmin=.008,xmax=1.2,ymin=.000005,ymax=6,
+  xtick={.01,.1,1},ytick={.00001,.001,.1,10}]
+\tdline{tdblue}{wall-memory}{t}{total}\addlegendentry{Total}
+\tdline[dashed]{tdorange}{wall-memory}{t}{continuous}\addlegendentry{Continuous}
+\tdline[densely dotted]{tdgreen}{wall-memory}{t}{discrete}\addlegendentry{Discrete}
+\tdmarks{tdblue}{wall-memory}{t}{laplace}
+\end{groupplot}
+\end{tikzpicture}

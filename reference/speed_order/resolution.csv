@@ -1,0 +1,6 @@
+observable,first,last,observed_nodes,resolved
+return,5.0,100.0,257,True
+wall,5.0,100.0,257,True
+near,5.0,100.0,18,True
+far,5.0,10.0,9,False
+far,12.0,100.0,9,True

@@ -1,0 +1,94 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz,pgfplots,adjustbox,setspace}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usetikzlibrary{calc}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\input{data/peak}
+\newcommand{\legline}[2][]{\tikz[baseline=-.6ex]\draw[#2,line width=1.2pt,#1](0,0)--(.5,0);}
+\newcommand{\legmark}[2]{\tikz[baseline=-.6ex]\pgfplotsset{}\draw[#1,line width=.6pt,fill=white] plot[mark=#2,mark size=1.6pt,mark options={fill=white}] coordinates{(0,0)};}
+% Shared print sizes and styles for the quantitative figures.
+\definecolor{tdblue}{HTML}{163E60}
+\definecolor{tdgreen}{HTML}{007E79}
+\definecolor{tdorange}{HTML}{AD5327}
+\definecolor{tdviolet}{HTML}{81527B}
+\pgfplotsset{
+  td axis/.style={
+    scale only axis, width=.385\linewidth, height=3.85cm,
+    axis lines=left, axis line style={black!70}, tick align=outside,
+    tick style={black!65}, major tick length=2.4pt, minor tick length=1.2pt,
+    tick label style={font=\scriptsize}, label style={font=\footnotesize},
+    title style={at={(axis description cs:0,1.04)},anchor=south west,
+                 inner sep=0pt,font=\small},
+    legend style={at={(.5,-.32)},anchor=north,draw=none,fill=none,
+                  font=\scriptsize,cells={anchor=west},column sep=4pt,row sep=0pt},
+    legend columns=2, scaled ticks=false,
+    every axis plot/.append style={line join=round},
+    /pgf/number format/1000 sep={}
+  }
+}
+\newcommand{\tdline}[5][]{%
+  \addplot[draw=#2,line width=.95pt,no marks,#1]
+    table[x=#4,y=#5]{data/#3.dat};}
+\newcommand{\tdmarks}[4]{%
+  \addplot[draw=#1,only marks,mark=o,mark size=1.72pt,
+           mark options={solid,fill=white,line width=.55pt},forget plot]
+    table[x=#3,y=#4]{data/#2.dat};}
+
+\begin{document}
+\pagestyle{empty}\onehalfspacing\centering
+\adjustbox{max width=\linewidth,max totalheight=.79\textheight}{%
+\begin{tikzpicture}
+\newcommand{\latewall}[1]{%
+ \tdline[dashed]{tdorange}{late-wall-#1}{phi}{at}
+ \tdline{tdblue}{late-wall-#1}{phi}{after}
+ \tdmarks{tdorange}{late-wall-#1-fe}{phi}{atFE}
+ \tdmarks{tdblue}{late-wall-#1-fe}{phi}{afterFE}}
+\newcommand{\lateside}[2]{%
+ \tdline[dashed]{tdorange}{late-#1-#2}{x}{at}
+ \tdline{tdblue}{late-#1-#2}{x}{end}
+ \tdmarks{tdorange}{late-#1-#2-fe}{x}{atFE}
+ \tdmarks{tdblue}{late-#1-#2-fe}{x}{endFE}}
+\pgfplotsset{
+ late flux/.style={xmin=0,xmax=360,xtick={0,90,180,270,360},ymin=.05,ymax=.35,
+  ytick={.1,.2,.3},xlabel={Wall angle from east, $\varphi$ ($^\circ$)},ylabel={$q_w$}},
+ late field/.style={xmin=-120,xmax=90,xtick={-120,-80,-40,0,40,80},
+  ymin=-.006,ymax=.19,ytick={0,.05,.10,.15},yticklabels={0,0.05,0.10,0.15},ylabel={$\theta_s$},
+  xlabel={West $\longleftarrow$ \quad $x$ \quad $\longrightarrow$ East}}}
+\begin{groupplot}[td axis,group style={group size=2 by 3,horizontal sep=1.77cm,vertical sep=1.99cm},
+   width=.375\linewidth,height=3.1cm]
+\nextgroupplot[title={(a) Return temperature},xmin=0,xmax=80,xtick={0,20,40,60,80},
+   ymin=.32,ymax=.40,ytick={.32,.34,.36,.38,.40},yticklabels={0.32,0.34,0.36,0.38,0.40},ylabel={$F_{\rm ret}$},
+   xlabel={Time since reversal, $u$},
+   legend style={at={(.986,.988)},anchor=north east,legend columns=1,fill=white,inner sep=1pt}]
+\tdline[dashed]{tdgreen}{late-ret-20}{u}{F}\addlegendentry{$\tau_*=20$}
+\tdline{tdblue}{late-ret-50}{u}{F}\addlegendentry{$\tau_*=50$}
+\tdmarks{tdgreen}{late-ret-20-fe}{u}{FE}
+\tdmarks{tdblue}{late-ret-50-fe}{u}{FE}
+\nextgroupplot[title={(b) Difference at equal $u$},xmin=0,xmax=50,xtick={0,10,20,30,40,50},
+   ymin=0,ymax=.56,ytick={0,.1,.2,.3,.4,.5},ylabel={$\Delta T_{\rm ret}$ (K)},xlabel={Time since reversal, $u$}]
+\tdline{tdviolet}{late-difference}{u}{dT}
+\tdline[dashed]{tdorange}{line-paired}{u}{line}
+\draw[tdorange,dashed,line width=.95pt] (axis cs:2,.505)--(axis cs:7,.505);
+\node[font=\scriptsize,anchor=west,inner sep=0pt] at (axis cs:8,.505) {Line source};
+\tdmarks{tdviolet}{late-difference-fe}{u}{fe}
+\node[font=\scriptsize,anchor=north,inner sep=1pt] at (axis cs:\peaklag,\labelheight) {\peakvalue~K};
+\draw[thin,tdviolet] (axis cs:\peaklag,\markerbottom)--(axis cs:\peaklag,\markertop);
+\nextgroupplot[late flux,title={(c) Wall flux, $\tau_*=20$}]
+\latewall{20}
+\nextgroupplot[late flux,title={(d) Wall flux, $\tau_*=50$}]
+\latewall{50}
+\nextgroupplot[late field,title={(e) Plume, $\tau_*=20$}]
+\lateside{reverse}{20}
+\lateside{east}{20}
+\nextgroupplot[late field,title={(f) Plume, $\tau_*=50$}]
+\lateside{reverse}{50}
+\lateside{east}{50}
+\end{groupplot}
+\node[anchor=north,font=\footnotesize] at ([yshift=-1.18cm]$(group c1r3.south west)!.5!(group c2r3.south east)$)
+ {(c)--(f)\quad\legline[dashed]{tdorange} At reversal\qquad
+ \legline{tdblue} $u=1$ in (c,d), $\tau=100$ in (e,f)\qquad\legmark{black!75}{o} FE};
+\end{tikzpicture}
+}
+\end{document}

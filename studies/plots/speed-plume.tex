@@ -1,0 +1,31 @@
+\begingroup
+\newcommand{\speedbar}[4]{%
+  \begin{scope}[shift={(#1)}]
+    \node[inner sep=0pt] at (0,0) {\includegraphics[width=4.25cm,height=.17cm]{../plot_data/speed-gradient.png}};
+    \foreach \t in {#3}{%
+      \pgfmathsetmacro{\tickx}{4.25*(\t/#2-.5)}
+      \draw[black!70] (\tickx,-.085)--++(0,-.07)
+        node[below,inner sep=1pt,font=\scriptsize] {\pgfmathprintnumber{\t}};}
+    \node[below,font=\footnotesize] at (0,-.46) {#4};
+  \end{scope}}
+\begin{tikzpicture}
+\begin{groupplot}[td axis,group style={group size=2 by 1,horizontal sep=1.45cm},
+ axis equal image,axis on top,width=.385\linewidth,xlabel={$x$},ylabel={$y$},
+]
+\nextgroupplot[title={(a) Near plume, $\tau=6$},xmin=3,xmax=24,ymin=-6,ymax=6,
+ width=.38\linewidth,height=3.4cm,xtick={3,10,20},ytick={-6,0,6}]
+\addplot graphics[xmin=2.75,xmax=24.25,ymin=-6.25,ymax=6.25]{../plot_data/speed-near.png};
+\addplot[tdorange,no marks,line width=.65pt,unbounded coords=jump,filter discard warning=false]
+ table[x=x,y=y]{../plot_data/speed-contour-near.dat};
+\nextgroupplot[title={(b) Far plume, $\tau=50$},xmin=24,xmax=136,ymin=-20,ymax=20,
+ width=.38\linewidth,height=3.4cm,xtick={24,60,100,136},ytick={-20,0,20}]
+\addplot graphics[xmin=23,xmax=137,ymin=-21,ymax=21]{../plot_data/speed-far.png};
+\addplot[tdorange,no marks,line width=.65pt,unbounded coords=jump,filter discard warning=false]
+ table[x=x,y=y]{../plot_data/speed-contour-far.dat};
+\end{groupplot}
+\coordinate (keyNear) at ([yshift=-1.30cm]group c1r1.south);
+\coordinate (keyFar) at (group c2r1.south |- keyNear);
+\speedbar{keyNear}{13}{0,4,8,12}{$10^3\,\Delta\theta_s$}
+\speedbar{keyFar}{2.8}{0,0.8,1.6,2.4}{$10^4\,\Delta\theta_s$}
+\end{tikzpicture}
+\endgroup

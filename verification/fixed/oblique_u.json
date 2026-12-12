@@ -1,0 +1,56 @@
+{
+  "pipes": [
+    [
+      -0.52,
+      -0.18,
+      0.19
+    ],
+    [
+      0.29,
+      0.41,
+      0.13
+    ]
+  ],
+  "robin_lengths": [
+    0.16,
+    0.21
+  ],
+  "conductivity_ratio": 1.25,
+  "diffusivity_ratio": 0.65,
+  "circuit_drop": 0.1,
+  "total_power": 1.0,
+  "peclet": [
+    0,
+    0.5,
+    4,
+    16
+  ],
+  "horizon": 4,
+  "earth_radius": 100,
+  "window": [
+    -3,
+    3
+  ],
+  "grid_points": 241,
+  "levels": {
+    "coarse": {
+      "rate": 64,
+      "grout_order": 7,
+      "ground_order": 24,
+      "radial": 128,
+      "fe_spacing": 0.038,
+      "fe_angles": 112,
+      "fe_radial": 130
+    },
+    "fine": {
+      "rate": 128,
+      "grout_order": 10,
+      "ground_order": 40,
+      "radial": 210,
+      "fe_spacing": 0.026,
+      "fe_angles": 168,
+      "fe_radial": 190
+    }
+  },
+  "field_at": 4
+}

@@ -1,0 +1,27 @@
+\begingroup
+\newcommand{\turnmap}[4]{%
+\nextgroupplot[title={#1}]
+\addplot graphics[xmin=-12.25,xmax=12.25,ymin=-12.25,ymax=12.25]{../plot_data/turn-#2.png};
+\addplot[white!95!yellow,no marks,line width=.6pt,unbounded coords=jump,filter discard warning=false] table[x=x,y=y]{../plot_data/turn-contour-#2.dat};
+\draw[fill=grout,draw=ink,line width=.35pt] (axis cs:0,0) circle[radius=1.05];
+\draw[fill=white,draw=ink,line width=.35pt] (axis cs:-.52,-.18) circle[radius=.19];
+\draw[fill=white,draw=ink,line width=.35pt] (axis cs:.29,.41) circle[radius=.13];
+\draw[white,very thick,-{Stealth[length=4.2pt]}] (axis cs:-7,8)--(axis cs:#3,#4);}
+\begin{tikzpicture}
+\begin{groupplot}[td axis,group style={group size=2 by 2,horizontal sep=1.12cm,vertical sep=1.0cm,xlabels at=edge bottom,xticklabels at=edge bottom,ylabels at=edge left,yticklabels at=edge left},
+axis equal image,axis on top,axis lines=box,width=.32\linewidth,height=.32\linewidth,
+xmin=-12,xmax=12,ymin=-12,ymax=12,xtick={-10,0,10},ytick={-10,0,10},xlabel={$x$},ylabel={$y$}]
+\turnmap{(a) Before the turn, $\tau=5^-$}{hot}{-3}{8}
+\turnmap{(b) Reversal, $\tau=7$}{early}{-11}{8}
+\turnmap{(c) Reversal, $\tau=100$}{late}{-11}{8}
+\turnmap{(d) $60^\circ$ turn, $\tau=100$}{oblique}{-5}{11.464}
+\end{groupplot}
+\path (group c1r2.south)--(group c2r2.south) coordinate[midway] (mid);
+\begin{scope}[shift={([yshift=-1.15cm]mid)}]
+\node[inner sep=0pt] at (0,0) {\includegraphics[width=4.5cm,height=.15cm]{../plot_data/turn-gradient.png}};
+\foreach \x/\lab in {-2.25/0,-.75/0.10,.75/0.20,2.25/0.30}
+\draw (\x,-.075)--++(0,-.055) node[below,inner sep=1pt,font=\scriptsize]{\lab};
+\node[below,font=\small,inner sep=1pt] at (0,-.49) {$\theta_s$};
+\end{scope}
+\end{tikzpicture}
+\endgroup

@@ -1,0 +1,10 @@
+{
+  "step_count": 81,
+  "pulse_count": 72,
+  "max_step_relative": 1.6828009948691972e-08,
+  "max_pulse_absolute": 3.04745148274263e-08,
+  "max_physical_relative_L2": 1.598895837598989e-07,
+  "max_inversion_spread": 2.3973708715985254e-06,
+  "max_reference_radial_spread": 2.7041688666074037e-08,
+  "max_spectral_refinement": 1.773014296269082e-06
+}

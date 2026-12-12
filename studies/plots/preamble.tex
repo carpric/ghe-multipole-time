@@ -1,0 +1,43 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz,pgfplots,adjustbox,setspace}
+\usepackage[a4paper,hmargin=23mm,vmargin=22mm]{geometry}
+\usetikzlibrary{calc,arrows.meta,positioning,matrix}
+\newcommand{\Pe}{\mathrm{Pe}}
+\definecolor{ink}{HTML}{162939}
+\definecolor{grout}{HTML}{F2E7D2}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots,fillbetween}
+\newcommand{\legline}[2][]{\tikz[baseline=-.6ex]\draw[#2,line width=1.2pt,#1](0,0)--(.5,0);}
+\newcommand{\legmark}[2]{\tikz[baseline=-.6ex]\pgfplotsset{}\draw[#1,line width=.6pt,fill=white] plot[mark=#2,mark size=1.6pt,mark options={fill=white}] coordinates{(0,0)};}
+% Shared print sizes and styles for the quantitative figures.
+\definecolor{tdblue}{HTML}{163E60}
+\definecolor{tdgreen}{HTML}{007E79}
+\definecolor{tdorange}{HTML}{AD5327}
+\definecolor{tdviolet}{HTML}{81527B}
+\pgfplotsset{
+  td axis/.style={
+    scale only axis, width=.385\linewidth, height=3.85cm,
+    axis lines=left, axis line style={black!70}, tick align=outside,
+    tick style={black!65}, major tick length=2.4pt, minor tick length=1.2pt,
+    tick label style={font=\scriptsize}, label style={font=\footnotesize},
+    title style={at={(axis description cs:0,1.04)},anchor=south west,
+                 inner sep=0pt,font=\small},
+    legend style={at={(.5,-.32)},anchor=north,draw=none,fill=none,
+                  font=\scriptsize,cells={anchor=west},column sep=4pt,row sep=0pt},
+    legend columns=2, scaled ticks=false,
+    every axis plot/.append style={line join=round},
+    /pgf/number format/1000 sep={}
+  }
+}
+\newcommand{\tdline}[5][]{%
+  \addplot[draw=#2,line width=.95pt,no marks,#1]
+    table[x=#4,y=#5]{../plot_data/#3.dat};}
+\newcommand{\tdmarks}[4]{%
+  \addplot[draw=#1,only marks,mark=o,mark size=1.72pt,
+           mark options={solid,fill=white,line width=.55pt},forget plot]
+    table[x=#3,y=#4]{../plot_data/#2.dat};}
+
+\begin{document}
+\pagestyle{empty}\onehalfspacing\centering
+\adjustbox{max width=\linewidth,max totalheight=.79\textheight}{%

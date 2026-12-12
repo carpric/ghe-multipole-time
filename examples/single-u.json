@@ -1,0 +1,9 @@
+{
+  "pipes": [[-0.48,-0.16,0.17,0.16],[0.37,0.28,0.14,0.20]],
+  "pairs": [[0,1]], "fractions": [1.0],
+  "conductivity_ratio": 1.25, "grout_diffusivity": 0.65, "circuit_drop": 0.10,
+  "groundwater": [[0,0.25,0],[0.25,0.50,60]],
+  "load": [[0,1],[0.375,-0.5]],
+  "end": 0.5, "max_step": 0.015625, "resolution": "coarse",
+  "ground_probes": [[1.4,0],[1.4,0.4]]
+}

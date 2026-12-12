@@ -1,0 +1,5 @@
+order,observable,observations,relative_pct
+low-first,ret,448,0.010911499035598451
+low-first,flux,448,0.4553723132237994
+high-first,ret,448,0.011273315691312562
+high-first,flux,448,0.4554047124377071

@@ -1,0 +1,49 @@
+% The six tiles contain only sampled cell colors. PGFPlots draws all axes,
+% contours, material interfaces, labels, and color bars.
+\begingroup
+\input{../plot_data/palettes.tex}
+\newcommand{\tdfield}[2]{%
+  \addplot graphics[xmin=-3.025,xmax=3.025,ymin=-3.025,ymax=3.025]
+    {../plot_data/field-#1-#2.png};}
+\newcommand{\tdcontours}[2]{%
+  \addplot[white,no marks,line width=.24pt,unbounded coords=jump,filter discard warning=false]
+    table[x=x,y=y]{../plot_data/field-#1-#2-contours.dat};}
+\newcommand{\tdcircles}{%
+  \draw[black!72,line width=.48pt] (axis cs:0,0) circle[radius=1];
+  \draw[black!72,fill=white,line width=.4pt] (axis cs:-.52,-.18) circle[radius=.19];
+  \draw[black!72,fill=white,line width=.4pt] (axis cs:.29,.41) circle[radius=.13];}
+\newcommand{\tdflowlabel}[1]{%
+  \node[anchor=north east,font=\scriptsize,inner sep=2pt,
+        fill=white,fill opacity=.92,text opacity=1]
+     at (rel axis cs:.975,.975) {$\Pe=#1$};}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 2,horizontal sep=.52cm,vertical sep=.30cm,
+  x descriptions at=edge bottom,y descriptions at=edge left},scale only axis,
+  width=.258\linewidth,height=.258\linewidth,
+  xmin=-3,xmax=3,ymin=-3,ymax=3,axis on top,
+  xtick={-2,0,2},ytick={-2,0,2},tick align=outside,major tick length=2pt,
+  tick label style={font=\scriptsize},label style={font=\footnotesize},
+  title style={font=\small,at={(axis description cs:0,1.04)},anchor=south west,inner sep=0pt},
+  xlabel={$x$},colorbar style={font=\scriptsize,label style={font=\footnotesize},
+    tick align=outside,major tick length=2pt}]
+\nextgroupplot[title={(a) Multipoles},ylabel={$y$}]
+\tdfield{0p5}{multipoles}\tdcontours{0p5}{multipoles}\tdcircles\tdflowlabel{0.5}
+\nextgroupplot[title={(b) Finite elements}]
+\tdfield{0p5}{fe}\tdcontours{0p5}{fe}\tdcircles
+\nextgroupplot[title={(c) Difference}]
+\tdfield{0p5}{difference}\tdcircles
+\nextgroupplot[ylabel={$y$},colormap name=temperature,point meta min=0,
+  point meta max=.32,colorbar horizontal,colorbar style={width=6.8cm,height=.16cm,
+  at={(1.06,-.35)},anchor=north,
+  xtick={0,.08,.16,.24,.32},xticklabels={0,0.08,0.16,0.24,0.32},xlabel={Temperature rise, $\theta$}}]
+\tdfield{4}{multipoles}\tdcontours{4}{multipoles}\tdcircles\tdflowlabel{4}
+\nextgroupplot
+\tdfield{4}{fe}\tdcontours{4}{fe}\tdcircles
+\nextgroupplot[colormap name=difference,point meta min=-1.5,point meta max=1.5,
+  colorbar horizontal,colorbar style={width=3.9cm,height=.16cm,
+  at={(.5,-.35)},anchor=north,xtick={-1,0,1},
+  xlabel={$10^4(\theta-\theta_{\mathrm{FE}})$}}]
+\tdfield{4}{difference}\tdcircles
+\end{groupplot}
+\end{tikzpicture}
+\endgroup
