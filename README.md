@@ -2,7 +2,7 @@
 
 The time-domain solution couples transient multipoles in the grout to a radial spectral expansion in the unbounded ground. When groundwater speed or direction changes, the solver projects the ground temperature at the instant of the change onto the modes of the next flow interval. The resulting coefficients carry the thermal history into the calculation of the wall heat flux and the ground temperature field. Independent finite-element (FE) calculations provide the reference temperatures and fluxes.
 
-## Installation and first case
+## Installation and examples
 
 Use Python 3.11 and a C++17 compiler available as `c++`. The radial evaluators compile into a temporary directory when needed. The commands below target macOS or Linux (including WSL).
 
@@ -10,14 +10,24 @@ Use Python 3.11 and a C++17 compiler available as `c++`. The radial evaluators c
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python run_case.py examples/single-u.json --out results/my-exchanger
 python reproduce.py check
-python reproduce.py assess --plots
 ```
 
-[The parallel-circuit example](examples/parallel-u.json) specifies four unequal pipes and a 45/55 split. It runs with the same case command.
+The two examples illustrate how to specify a new exchanger and operating schedule. Both use different pipe layouts from those in the paper and run to dimensionless time τ = 0.5.
 
-Edit a copy of [the example](examples/single-u.json) to run a new geometry and operating schedule. The example turns the groundwater while increasing its speed, then changes the heat injection to extraction. Each pipe row specifies x, y, outer radius and Robin length β in borehole-radius units. The zero-based supply/return pairs and positive fractions define a parallel circuit. The conductivity and diffusivity ratios both use grout divided by ground. The dimensionless circuit drop χ fixes the supply–return difference for a single U-tube at unit total injection. Temperatures are normalized by q′₀/k_s for reference line load q′₀. The circuit parameter is χ = k_s H/(ṁ c_p). Time is measured in units of R_b²/α_s.
+- [Single U-tube](examples/single-u.json). Groundwater turns 60° as Pe increases from 0.25 to 0.5. Heat injection then changes to extraction.
+- [Parallel U-tubes](examples/parallel-u.json). Two branches carry 45% and 55% of the circulating fluid flow under steady groundwater flow.
+
+```sh
+python run_case.py examples/single-u.json --out results/my-exchanger
+python run_case.py examples/parallel-u.json --out results/my-parallel-exchanger
+```
+
+To reproduce the paper’s results, run `python reproduce.py assess --plots` using the saved histories or `python reproduce.py all --plots` to repeat the calculations from the physical inputs. The [parallel U-tube study](#parallel-u-tubes) uses a 35/65 flow split.
+
+### Specifying a new case
+
+Edit a copy of either example. Each pipe row specifies x, y, outer radius and Robin length β in borehole-radius units. The zero-based supply/return pairs and positive fractions define a parallel circuit. The conductivity and diffusivity ratios both use grout divided by ground. The dimensionless circuit drop χ fixes the supply–return difference for a single U-tube at unit total injection. Temperatures are normalized by q′₀/k_s for reference line load q′₀. The circuit parameter is χ = k_s H/(ṁ c_p). Time is measured in units of R_b²/α_s.
 
 The Robin length is β_j = 2π k_g E_j R_j/R_b for pipe resistance E_j per unit length.
 

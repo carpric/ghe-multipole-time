@@ -68,7 +68,7 @@ def draw(folder, peak):
         ha="center",
         arrowprops=dict(arrowstyle="-", color=purple, shrinkB=4),
     )
-    for ax, title in zip((a, b), ["(a) Return temperature", r"(b) Difference at equal $u$"]):
+    for ax, title in zip((a, b), ["(a) Return temperature", "(b) Difference at equal times after reversal"]):
         ax.set_title(title, loc="left", fontsize=10)
         ax.set_xlabel(r"Time since reversal, $u$")
     handles = [
