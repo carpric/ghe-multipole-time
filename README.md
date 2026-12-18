@@ -81,6 +81,8 @@ Run `python reproduce.py bearing-controls` for a fresh calculation of all three 
 
 The return difference T − E equals (T − D) + (D − E). After the turn, T and D experience identical flow, so T − D measures the effect of their different thermal histories. D − E compares the two fixed bearings. The 180° reversal maintains Pe = 1. The 60° turn reduces Pe from 1 to 0.5 in all three histories. A second reversal uses equal pipes aligned with the flow. The spectral calculation expresses the fixed-bearing problem in flow-aligned coordinates. The FE calculation prescribes the bearing on a stationary mesh.
 
+In `plots/turn-histories.pdf`, both wall heat flux comparisons use the profiles at τ = 100. The eastward reference follows the same speed history as the corresponding turn. In this plot and `plots/speed-histories.pdf`, return temperature differences are expressed in kelvin for a heat input of 40 W/m and a ground conductivity of 2.4 W/(m K).
+
 `groundwater-turns` and `all` include the bearing comparisons and reuse common trajectories from the same calculations. For a quick reanalysis, `assess` writes the same comparisons under `results/from-records/`. The optional `reversal-timing` command runs both solvers concurrently with one numerical thread per solver. It checks return, wall flux and ground temperature against the saved reversal. Elapsed times depend on hardware.
 
 ### Duration of heating before reversal
@@ -131,8 +133,8 @@ python reproduce.py line-source --replay --plots
 
 [The line-source calculation](studies/late_reversals/line_source.py) integrates the circumferential mean at one borehole radius in a uniform stream. A constant borehole resistance cancels when the same heat load is applied in both histories. Integration uses 128 Gauss nodes per subinterval with checks at 64 nodes and by direct angular averaging. The comparison uses a heat input of 40 W/m and ground conductivity of 2.4 W/(m K).
 
-- `line-5.csv`, `line-20.csv` and `line-50.csv` give the return after reversal minus the return under continued eastward flow. At τ* = 5 the peak changes are 0.244 K for the multipoles, 0.245 K for FE and 0.705 K for the moving line source. See `plots/line-comparison.pdf`.
-- [The equal-lag comparison](reference/return_comparison/line-difference.csv) subtracts the two reversed histories after heating for 50 and 20 diffusion times. All three methods give 0.482 K at lag 29.5. The two individual line-source discrepancies of about 0.092 K cancel in this difference.
+- `line-5.csv`, `line-20.csv` and `line-50.csv` give the return after reversal minus the return under continued eastward flow. For [reversal at τ* = 5](reference/return_comparison/line-5.csv), the maximum increases are 0.244 K for the multipoles, 0.245 K for FE and 0.705 K for the moving line source. At τ = 100, the multipole and FE solutions both give a decrease of 0.104 K. The circumferentially averaged moving line source with constant borehole resistance misses this change in sign. See `plots/line-comparison.pdf`.
+- [The equal-lag comparison](reference/return_comparison/line-difference.csv) subtracts the two reversed histories after heating for 50 and 20 diffusion times. All three methods give 0.482 K at lag 29.5. The two individual line-source discrepancies of about 0.092 K nearly cancel in this difference.
 
 Omit `--replay` from any of these commands for new calculations from the physical inputs. Each command writes to `results/recalculated/` by default. The standalone `line-source` calculation skips the remote plume reconstruction for the two late turns. The `all` command reuses the complete solutions computed in the same run. All comparisons use observations at common times. FE results enter the assessment after the physical calculations.
 
@@ -146,4 +148,8 @@ The common [single-U driver](studies/flow_turns/run.py) advances both speed orde
 
 [Reference records](reference/) contain numerical solver and FE outputs. CSV files hold the reported assessments and NPZ files hold named numeric arrays readable with NumPy. Time histories, angular flux distributions and spatial fields are compared at common observation nodes. The [independent transformed-wall evaluator](verification/laplace/model/boundary.py) is used solely to verify the radial wall response.
 
-MIT license. Citation metadata are provided in [CITATION.cff](CITATION.cff).
+## Citation and license
+
+[CITATION.cff](CITATION.cff) provides the citation details for the software.
+
+The [MIT license](LICENSE) applies only to the software and its documentation.

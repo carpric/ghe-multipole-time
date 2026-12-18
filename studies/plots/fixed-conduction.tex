@@ -4,20 +4,21 @@ width=.37\linewidth,height=3.4cm,xmode=log,xlabel={Dimensionless time, $\tau$}]
 \nextgroupplot[title={(a) Single U-tube return},xmin=.0625,xmax=100,
 xtick={.1,1,10,100},xticklabels={0.1,1,10,100},ylabel={$F_{\rm ret}$}]
 \tdline{tdblue}{fixed-return-model}{t}{conduction}
-\tdline[dashed]{tdorange}{fixed-return-model}{t}{adv}
+\tdline{tdorange}{fixed-return-model}{t}{adv}
 \tdmarks{tdblue}{fixed-return-fe}{t}{conduction}
 \tdmarks{tdorange}{fixed-return-fe}{t}{adv}
 \nextgroupplot[title={(b) Ground at six borehole radii},xmin=1,xmax=100,
 xtick={1,3,10,30,100},xticklabels={1,3,10,30,100},ytick={0,.05,.10,.15},yticklabels={0,0.05,0.10,0.15},ylabel={$\theta_s$}]
 \tdline{tdblue}{fixed-probes-model}{t}{cw}
 \tdline[densely dotted]{tdblue}{fixed-probes-model}{t}{ce}
-\tdline[dashed]{tdorange}{fixed-probes-model}{t}{se}
-\tdline[dashdotted]{tdorange}{fixed-probes-model}{t}{sw}
+\tdline[densely dotted]{tdorange}{fixed-probes-model}{t}{se}
+\tdline{tdorange}{fixed-probes-model}{t}{sw}
 \tdmarks{tdblue}{fixed-probes-fe}{t}{cw}
 \tdmarks{tdblue}{fixed-probes-fe}{t}{ce}
 \tdmarks{tdorange}{fixed-probes-fe}{t}{se}
 \tdmarks{tdorange}{fixed-probes-fe}{t}{sw}
 \end{groupplot}
 \node[anchor=north,font=\scriptsize] at ([yshift=-1.14cm]$(group c1r1.south west)!.5!(group c2r1.south east)$)
- {(b)\quad Conduction\enspace\legline{tdblue} West\quad\legline[densely dotted]{tdblue} East\qquad Flow\enspace\legline[dashdotted]{tdorange} West\quad\legline[dashed]{tdorange} East\qquad\legmark{black!75}{o} FE};
+ {(a,b)\quad\legline{tdblue} $\Pe=0$\quad\legline{tdorange} $\Pe=0.5$\qquad
+ (b)\quad\legline{black!70} West\quad\legline[densely dotted]{black!70} East\qquad \legmark{black!75}{o} FE};
 \end{tikzpicture}

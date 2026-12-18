@@ -1,6 +1,6 @@
 \begin{tikzpicture}
-\begin{groupplot}[td axis,group style={group size=2 by 2,horizontal sep=1.55cm,vertical sep=1.8cm},height=3.10cm,width=.375\linewidth]
-\nextgroupplot[title={(a) Reversal},xmode=log,xmin=5,xmax=100,xtick={5,10,20,50,100},xticklabels={5,10,20,50,100},xlabel={$\tau$},ylabel={$10^3\,\Delta F_{\rm ret}$},ymin=-7.5,ymax=21,ytick={-5,0,5,10,15,20}]
+\begin{groupplot}[td axis,group style={group size=2 by 2,horizontal sep=1.91cm,vertical sep=1.8cm},height=3.10cm,width=.365\linewidth]
+\nextgroupplot[title={(a) Reversal},xmode=log,xmin=5,xmax=100,xtick={5,10,20,50,100},xticklabels={5,10,20,50,100},xlabel={$\tau$},ylabel={$\Delta T_{\rm ret}$ (K)},ymin=-.125,ymax=.37,ytick={-.1,0,.1,.2,.3},yticklabels={$-0.1$,0,0.1,0.2,0.3}]
 \draw[gray,thin] (axis cs:5,0)--(axis cs:100,0);
 \tdline{tdblue}{return-reverse}{t}{total}
 \tdline[dashed]{tdorange}{return-reverse}{t}{history}
@@ -8,7 +8,7 @@
 \tdmarks{tdblue}{return-reverse-fe}{t}{feTotal}
 \tdmarks{tdorange}{return-reverse-fe}{t}{feHistory}
 \tdmarks{tdgreen}{return-reverse-fe}{t}{feBearing}
-\nextgroupplot[title={(b) Turn with reduced speed},xmode=log,xmin=5,xmax=100,xtick={5,10,20,50,100},xticklabels={5,10,20,50,100},xlabel={$\tau$},ylabel={$10^3\,\Delta F_{\rm ret}$},ymin=-.8,ymax=3.5,ytick={0,1,2,3}]
+\nextgroupplot[title={(b) $60^\circ$ turn with reduced speed},xmode=log,xmin=5,xmax=100,xtick={5,10,20,50,100},xticklabels={5,10,20,50,100},xlabel={$\tau$},ylabel={$\Delta T_{\rm ret}$ (K)},ymin=-.012,ymax=.058,ytick={-.01,0,.01,.02,.03,.04,.05},yticklabels={$-0.01$,0,0.01,0.02,0.03,0.04,0.05}]
 \draw[gray,thin] (axis cs:5,0)--(axis cs:100,0);
 \tdline{tdblue}{return-turn}{t}{total}
 \tdline[dashed]{tdorange}{return-turn}{t}{history}
@@ -16,21 +16,21 @@
 \tdmarks{tdblue}{return-turn-fe}{t}{feTotal}
 \tdmarks{tdorange}{return-turn-fe}{t}{feHistory}
 \tdmarks{tdgreen}{return-turn-fe}{t}{feBearing}
-\nextgroupplot[title={(c) Reversal at $\Pe=1$},xmin=0,xmax=360,xtick={0,90,180,270,360},ymin=.06,ymax=.34,xlabel={Wall angle from east, $\varphi$ ($^\circ$)},ylabel={$q_w$}]
-\tdline[dotted]{black!70}{turn-wall-model}{angle}{initial}
-\tdmarks{black!70}{turn-wall-fe}{angle}{initial}
-\tdline{tdblue}{turn-wall-model}{angle}{reverse}
-\tdmarks{tdblue}{turn-wall-fe}{angle}{reverse}
-\nextgroupplot[title={(d) Turn at $\Pe=0.5$},xmin=0,xmax=360,xtick={0,90,180,270,360},ymin=.06,ymax=.34,xlabel={Wall angle from east, $\varphi$ ($^\circ$)},ylabel={$q_w$}]
-\tdline[dotted]{black!70}{turn-wall-model}{angle}{east}
+\nextgroupplot[title={(c) $\Pe=1$, $\tau=100$},xmin=0,xmax=360,xtick={0,90,180,270,360},ymin=.06,ymax=.34,xlabel={Wall angle from east, $\varphi$ ($^\circ$)},ylabel={$q_w$}]
+\tdline[dashed]{black!65}{turn-wall-model}{angle}{east1}
+\tdmarks{black!70}{turn-wall-fe}{angle}{east1}
+\tdline{tdviolet}{turn-wall-model}{angle}{reverse}
+\tdmarks{tdviolet}{turn-wall-fe}{angle}{reverse}
+\nextgroupplot[title={(d) $\Pe=0.5$, $\tau=100$},xmin=0,xmax=360,xtick={0,90,180,270,360},ymin=.06,ymax=.34,xlabel={Wall angle from east, $\varphi$ ($^\circ$)},ylabel={$q_w$}]
+\tdline[dashed]{black!65}{turn-wall-model}{angle}{east}
 \tdmarks{black!70}{turn-wall-fe}{angle}{east}
-\tdline[dashed]{tdorange}{turn-wall-model}{angle}{ob}
-\tdmarks{tdorange}{turn-wall-fe}{angle}{ob}
+\tdline{tdviolet}{turn-wall-model}{angle}{ob}
+\tdmarks{tdviolet}{turn-wall-fe}{angle}{ob}
 \end{groupplot}
 \node[anchor=north,font=\scriptsize] at ([yshift=-1.14cm]$(group c1r2.south west)!.5!(group c2r2.south east)$)
- {(a,b)\quad\legline{tdblue} Total\qquad\legline[dashed]{tdorange} Preceding heat exchange\qquad\legline[densely dotted]{tdgreen} Fixed flow directions\qquad\legmark{black!75}{o} FE};
+ {(a,b)\quad\legline{tdblue} Total\qquad\legline[dashed]{tdorange} Previously stored heat\qquad\legline[densely dotted]{tdgreen} Pipe orientation\qquad\legmark{black!75}{o} FE};
 \node[anchor=north,font=\scriptsize] at ([yshift=-1.66cm]group c1r2.south)
- {(c)\quad\legline[dotted]{black!70} $\tau=5^-$\quad\legline{tdblue} $\tau=100$};
+ {(c)\ \legline[dashed]{black!65} East\quad\legline{tdviolet} Reversal};
 \node[anchor=north,font=\scriptsize] at ([yshift=-1.66cm]group c2r2.south)
- {(d) $\tau=100$\quad\legline[dotted]{black!70} East\quad\legline[dashed]{tdorange} $60^\circ$};
+ {(d)\ \legline[dashed]{black!65} East\quad\legline{tdviolet} $60^\circ$ turn};
 \end{tikzpicture}

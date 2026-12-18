@@ -1,5 +1,6 @@
 """Export matched speed histories, angular fluxes, and plume contrasts for PGFPlots."""
 from paths import RESULTS_ROOT
+from studies.plots import KELVIN_PER_UNIT
 from pathlib import Path
 import numpy as np
 import contourpy
@@ -25,7 +26,8 @@ for method in ('model', 'fe'):
     idx = np.flatnonzero((t>=1) & (t<=20))
     if method == 'fe':
         idx = np.unique(np.r_[idx[::9],idx[-1]])
-    save('speed-return-'+method, 't diff low high', t[idx], (a['ret']-b['ret'])[idx]*1000, a['ret'][idx], b['ret'][idx])
+    delta_k = (a['ret'] - b['ret']) * KELVIN_PER_UNIT
+    save('speed-return-'+method, 't diff low high', t[idx], delta_k[idx], a['ret'][idx], b['ret'][idx])
     angle = np.linspace(0,360,97)
     fx = a['flux'] - b['flux']
     profiles = [np.r_[q,q[0]] * 100 for q in fx[np.isin(t,[5,6])]]

@@ -4,9 +4,9 @@ import numpy as np
 
 from controls import CASES, OBS, OUT
 from paths import RESULTS_ROOT
+from studies.plots import KELVIN_PER_UNIT
 
 COLUMNS = "t total history bearing feTotal feHistory feBearing"
-SCALE = 40 / 2.4  # K per unit normalized temperature at 40 W/m
 MARKERS = [5.3125, 6, 7.625, 9, 11, 13, 15.5, 19, 23, 29, 37, 47, 61, 80, 99]
 
 
@@ -28,8 +28,8 @@ def summarize(case, method, values):
     peak = after[total[after].argmax()]
     crossings = np.flatnonzero((total[:-1] > 0) & (total[1:] <= 0) & (OBS[:-1] >= OBS[peak]))
     bracket = OBS[crossings[0]:crossings[0]+2] if crossings.size else ("", "")
-    return [case, method, OBS[peak], *values[peak], *values[peak]*SCALE,
-            *bracket, *values[-1], total[-1]*SCALE]
+    return [case, method, OBS[peak], *values[peak], *values[peak]*KELVIN_PER_UNIT,
+            *bracket, *values[-1], total[-1]*KELVIN_PER_UNIT]
 
 
 def compare():
@@ -54,7 +54,7 @@ def compare():
                                max(s["overlap_edge"]), f["nodes"].item(), *delta])
             print(case, "maximum absolute FE differences (total, history, bearing)", delta)
             if case != "equal":
-                data[:, 1:] *= 1000
+                data[:, 1:] *= KELVIN_PER_UNIT
                 for suffix, mask in [("", OBS >= 5), ("-fe", np.isin(OBS, MARKERS))]:
                     np.savetxt(plot/f"return-{case}{suffix}.dat", data[mask],
                                header=COLUMNS, comments="", fmt="%.9g")

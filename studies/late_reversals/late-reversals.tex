@@ -1,10 +1,13 @@
 \documentclass[12pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,tikz,pgfplots,adjustbox,setspace}
-\usepackage[a4paper,margin=25mm]{geometry}
-\usetikzlibrary{calc}
+\usepackage[a4paper,hmargin=23mm,vmargin=22mm]{geometry}
+\usetikzlibrary{calc,arrows.meta,positioning,matrix}
+\newcommand{\Pe}{\mathrm{Pe}}
+\definecolor{ink}{HTML}{162939}
+\definecolor{grout}{HTML}{F2E7D2}
 \pgfplotsset{compat=1.18}
-\usepgfplotslibrary{groupplots}
+\usepgfplotslibrary{groupplots,fillbetween}
 \input{data/peak}
 \newcommand{\legline}[2][]{\tikz[baseline=-.6ex]\draw[#2,line width=1.2pt,#1](0,0)--(.5,0);}
 \newcommand{\legmark}[2]{\tikz[baseline=-.6ex]\pgfplotsset{}\draw[#1,line width=.6pt,fill=white] plot[mark=#2,mark size=1.6pt,mark options={fill=white}] coordinates{(0,0)};}
@@ -66,15 +69,19 @@
 \tdline{tdblue}{late-ret-50}{u}{F}\addlegendentry{$\tau_*=50$}
 \tdmarks{tdgreen}{late-ret-20-fe}{u}{FE}
 \tdmarks{tdblue}{late-ret-50-fe}{u}{FE}
-\nextgroupplot[title={(b) Difference at equal times after reversal},xmin=0,xmax=50,xtick={0,10,20,30,40,50},
+\nextgroupplot[title={(b) Difference at equal $u$},xmin=0,xmax=50,xtick={0,10,20,30,40,50},
    ymin=0,ymax=.56,ytick={0,.1,.2,.3,.4,.5},ylabel={$\Delta T_{\rm ret}$ (K)},xlabel={Time since reversal, $u$}]
-\tdline{tdviolet}{late-difference}{u}{dT}
+\tdline{tdblue}{late-difference}{u}{dT}
 \tdline[dashed]{tdorange}{line-paired}{u}{line}
-\draw[tdorange,dashed,line width=.95pt] (axis cs:2,.505)--(axis cs:7,.505);
-\node[font=\scriptsize,anchor=west,inner sep=0pt] at (axis cs:8,.505) {Line source};
-\tdmarks{tdviolet}{late-difference-fe}{u}{fe}
+\tdmarks{tdblue}{late-difference-fe}{u}{fe}
 \node[font=\scriptsize,anchor=north,inner sep=1pt] at (axis cs:\peaklag,\labelheight) {\peakvalue~K};
-\draw[thin,tdviolet] (axis cs:\peaklag,\markerbottom)--(axis cs:\peaklag,\markertop);
+\draw[thin,tdblue] (axis cs:\peaklag,\markerbottom)--(axis cs:\peaklag,\markertop);
+\draw[tdblue,line width=1pt] (axis cs:23,.117)--(axis cs:27,.117);
+\node[anchor=west,font=\scriptsize,inner sep=1pt] at (axis cs:27.6,.117) {Multipoles};
+\draw[tdblue,line width=.55pt,fill=white] (axis cs:42.4,.117) circle[radius=1.7pt];
+\node[anchor=west,font=\scriptsize,inner sep=1pt] at (axis cs:43.1,.117) {FE};
+\draw[tdorange,dashed,line width=1pt] (axis cs:23,.054)--(axis cs:27,.054);
+\node[anchor=west,font=\scriptsize,inner sep=1pt] at (axis cs:27.6,.054) {Moving line source};
 \nextgroupplot[late flux,title={(c) Wall flux, $\tau_*=20$}]
 \latewall{20}
 \nextgroupplot[late flux,title={(d) Wall flux, $\tau_*=50$}]

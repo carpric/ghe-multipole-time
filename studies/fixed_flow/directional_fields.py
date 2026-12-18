@@ -1,5 +1,6 @@
 """Generate PGFPlots inputs from the two independent solutions in fixed coordinates."""
 from paths import RESULTS_ROOT
+from studies.plots import KELVIN_PER_UNIT
 import csv
 from pathlib import Path
 import contourpy
@@ -29,13 +30,17 @@ for method in ('model','fe'):
     for c in ('reverse','turn'):
         rows=[row for row in contrasts if row['case']==c]
         np.testing.assert_array_equal([float(row['t']) for row in rows],t)
-        diffs.append(1000*np.array([float(row['signed_return_difference' if method=='model' else 'fe_difference']) for row in rows]))
+        key = 'signed_return_difference' if method == 'model' else 'fe_difference'
+        diffs.append(KELVIN_PER_UNIT * np.array([float(row[key]) for row in rows]))
     idx=(t>0) if method=='model' else np.isin(t,[1/1024,1/256,1/64,1/16,.25,.5,1,2,3,5,5.25,5.5,6,7,7.625,8.75,10,12,15,20,30,50,75,100])
     save('turn-return-'+method,'t rev ob dRev dOb',t[idx],r['ret'][idx],ob['ret'][idx],*[d[idx] for d in diffs])
-    slow=load(turns,'east-half-extra.npz') if method=='model' else load(RESULTS_ROOT/'speed_order','fe-extra-low-first.npz')
-    profiles=[arr['flux'][np.flatnonzero(t==time).item()] for arr,time in ((r,5),(r,100),(ob,100),(slow,100))]
+    # Match the speed history and observation time for each pair of bearings.
+    east = turned(method, 'east')
+    slow = turned(method, 'east-half') if method == 'model' else load(RESULTS_ROOT/'speed_order', 'fe-extra-low-first.npz')
+    profiles = [case['flux'][np.flatnonzero(case['t'] == 100).item()]
+                for case in (east, r, ob, slow)]
     ds=6 if method=='fe' else 1
-    save('turn-wall-'+method,'angle initial reverse ob east',np.linspace(0,360,97)[::ds],
+    save('turn-wall-'+method,'angle east1 reverse ob east',np.linspace(0,360,97)[::ds],
          *[np.r_[v,v[0]][::ds] for v in profiles])
     # The near and far strips use coordinates along each final velocity.
     # Drop the duplicate centerline point at radius 24.

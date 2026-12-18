@@ -10,18 +10,18 @@ height=3.05cm,width=.37\linewidth,xlabel={Dimensionless time, $\tau$}]
 \tdline[dashed]{tdorange}{speed-return-model}{t}{high}
 \tdmarks{tdblue}{speed-return-fe}{t}{low}
 \tdmarks{tdorange}{speed-return-fe}{t}{high}
-\nextgroupplot[title={(c) Return difference},ylabel={$10^3\,\Delta F_{\rm ret}$},xmin=1,xmax=20,ymin=-6.6,ymax=4.5,xtick={1,5,10,15,20}]
-\draw[black!40,densely dotted] (axis cs:5,-6)--(axis cs:5,4);
+\nextgroupplot[title={(c) Return difference},ylabel={$\Delta T_{\rm ret}$ (K)},xmin=1,xmax=20,ymin=-.11,ymax=.078,ytick={-.1,-.05,0,.05},yticklabels={$-0.10$,$-0.05$,0,0.05},xtick={1,5,10,15,20}]
+\draw[black!40,densely dotted] (axis cs:5,-.1)--(axis cs:5,.071);
 \tdline{tdblue}{speed-return-model}{t}{diff}
 \tdmarks{tdblue}{speed-return-fe}{t}{diff}
 \nextgroupplot[title={(d) Wall-flux difference},xlabel={Wall angle from east, $\varphi$ ($^\circ$)},
  ylabel={$10^2\,\Delta q_w$},xmin=0,xmax=360,ymin=-1.95,ymax=3.45,xtick={0,90,180,270,360},
  legend style={at={(.02,.98)},anchor=north west,legend columns=1,draw=none,fill=none}]
-\tdline{tdorange}{speed-wall-model}{angle}{at5}\addlegendentry{$\tau=5$}
-\tdline{tdblue}{speed-wall-model}{angle}{at6}\addlegendentry{$\tau=6$}
-\tdmarks{tdorange}{speed-wall-fe}{angle}{at5}
-\tdmarks{tdblue}{speed-wall-fe}{angle}{at6}
+\tdline{tdgreen}{speed-wall-model}{angle}{at5}\addlegendentry{$\tau=5$}
+\tdline[dashed]{tdviolet}{speed-wall-model}{angle}{at6}\addlegendentry{$\tau=6$}
+\tdmarks{tdgreen}{speed-wall-fe}{angle}{at5}
+\tdmarks{tdviolet}{speed-wall-fe}{angle}{at6}
 \end{groupplot}
 \node[anchor=north,font=\scriptsize] at ([yshift=-1.14cm]$(group c1r2.south west)!.5!(group c2r2.south east)$)
- {(a,b)\quad\legline{tdblue} Lower speed first\qquad\legline[dashed]{tdorange} Higher speed first\qquad(b)--(d)\quad\legmark{black!75}{o} FE};
+ {(a,b)\quad\legline{tdblue} $L$ (lower speed first)\qquad\legline[dashed]{tdorange} $H$ (higher speed first)\qquad(b)--(d)\quad\legmark{black!75}{o} FE};
 \end{tikzpicture}
