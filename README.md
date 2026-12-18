@@ -1,5 +1,7 @@
 # A time-domain multipole expansion for ground heat exchangers under changing groundwater velocity
 
+This repository contains the implementation and verification data for the [preprint by Carlos Prieto (2026, PDF)](manuscript/Prieto-2026-Time-Domain-Multipoles.pdf).
+
 The time-domain solution couples transient multipoles in the grout to a radial spectral expansion in the unbounded ground. When groundwater speed or direction changes, the solver projects the ground temperature at the instant of the change onto the modes of the next flow interval. The resulting coefficients carry the thermal history into the calculation of the wall heat flux and the ground temperature field. Independent finite-element (FE) calculations provide the reference temperatures and fluxes.
 
 ## Installation and examples
@@ -150,6 +152,6 @@ The common [single-U driver](studies/flow_turns/run.py) advances both speed orde
 
 ## Citation and license
 
-[CITATION.cff](CITATION.cff) provides the citation details for the software.
+Please cite the preprint when referring to the method. [CITATION.cff](CITATION.cff) provides the citation details for the software.
 
 The [MIT license](LICENSE) applies only to the software and its documentation.
