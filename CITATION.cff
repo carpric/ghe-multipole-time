@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the software version used in your calculations."
+message: "Please cite the preprint when referring to the method and identify the software version used in your calculations."
 title: "Time-domain multipoles for ground heat exchangers"
 authors:
   - family-names: Prieto
@@ -7,3 +7,15 @@ authors:
     orcid: "https://orcid.org/0000-0002-7257-3313"
 license: MIT
 type: software
+repository-code: "https://github.com/carpric/ghe-multipole-time"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Prieto
+      given-names: Carlos
+      orcid: "https://orcid.org/0000-0002-7257-3313"
+  title: "A time-domain multipole expansion for ground heat exchangers under changing groundwater velocity"
+  journal: "arXiv"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.39099"
+  doi: "10.48550/arXiv.2612.39099"
